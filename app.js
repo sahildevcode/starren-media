@@ -55,13 +55,20 @@ function initParticleCanvas() {
     const w = rect.width;
     const h = rect.height;
 
-    // Increased height/size of text
-    let fontSize = Math.min(Math.max(w * 0.118, 54), 108);
+    // Responsive font size that always fits inside any mobile or desktop screen
+    let fontSize = Math.min(Math.max(w * 0.118, 28), 108);
 
     ctx.fillStyle = config.color;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = `${config.fontWeight} ${fontSize}px ${config.fontFamily}`;
+
+    const measured = ctx.measureText(config.text);
+    const maxTextWidth = w * 0.92;
+    if (measured.width > maxTextWidth && measured.width > 0) {
+      fontSize = Math.floor(fontSize * (maxTextWidth / measured.width));
+      ctx.font = `${config.fontWeight} ${fontSize}px ${config.fontFamily}`;
+    }
 
     // Measure text
     const textY = h / 2;
@@ -484,8 +491,8 @@ function initOpticalButtons() {
     });
   });
 
-  // Subtle 3D tilt & smooth lighting on Discipline Cards
-  const cards = document.querySelectorAll('.discipline-card');
+  // Subtle 3D tilt & smooth lighting on Discipline & Website Project Cards
+  const cards = document.querySelectorAll('.discipline-card, .web-project-card');
   cards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -623,7 +630,7 @@ function initThumbnailMouseTrail() {
   let lastX = 0;
   let lastY = 0;
   let imgIndex = 0;
-  const MIN_DISTANCE = 160; // 160px gap taaki har image clear aur alag alag dikhe
+  const MIN_DISTANCE = 130; // 130px gap taaki har choti image clear aur alag alag dikhe
 
   function spawnCard(x, y) {
     const card = document.createElement('div');

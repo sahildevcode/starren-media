@@ -128,7 +128,28 @@ body {
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.brand-logo-img {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.brand-link:hover .brand-logo-img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.footer-logo-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .brand-logo-text {
@@ -586,12 +607,12 @@ body {
 /* Individual Pop-up Thumbnail Cards that appear on mouse move */
 .trail-thumb-card {
   position: absolute;
-  width: 250px;
-  height: 160px;
-  border-radius: 18px;
+  width: 168px;
+  height: 106px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 
-    0 16px 40px -4px rgba(0, 0, 0, 0.32),
+    0 12px 28px -4px rgba(0, 0, 0, 0.28),
     0 6px 16px rgba(0, 0, 0, 0.18);
   border: 2.5px solid rgba(255, 255, 255, 0.98);
   pointer-events: none;
@@ -676,6 +697,115 @@ body {
   color: #555e6d;
   max-width: 500px;
   margin: 0 auto;
+}
+
+/* ==========================================================================
+   YouTube Video Ticker Marquee Strip (Right to Left Loop)
+   ========================================================================== */
+.yt-video-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  margin: 0 0 50px;
+  padding: 12px 0;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* YouTube Video Ticker Strip: Clean Rounded Card Shape */
+.yt-video-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  margin: 110px 0 100px; /* Dono section ke beech ka kafi bada aur clean gap */
+  padding: 20px 0;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.yt-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 34px; /* Cards ke beech ka gap badha diya */
+  width: max-content;
+  animation: ytScrollLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.yt-video-marquee-wrapper:hover .yt-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ytScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Card Shape Matching YouTube Thumbnail Popup Cards */
+.yt-mini-card {
+  position: relative;
+  width: 220px;
+  height: 138px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: block;
+  flex-shrink: 0;
+  text-decoration: none;
+  background: #0f1217;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 12px 28px -4px rgba(0, 0, 0, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.14);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.yt-mini-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.yt-badge-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease;
+}
+
+.yt-badge-overlay svg {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yt-mini-card:hover {
+  transform: translateY(-5px) scale(1.06);
+  box-shadow: 
+    0 16px 36px -4px rgba(0, 0, 0, 0.32),
+    0 6px 14px rgba(0, 0, 0, 0.18);
+  border-color: rgba(255, 0, 0, 0.8);
+  z-index: 5;
+}
+
+.yt-mini-card:hover .yt-badge-overlay {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.yt-mini-card:hover .yt-badge-overlay svg {
+  transform: scale(1.2);
+}
+
+.yt-mini-card:hover img {
+  transform: scale(1.08);
 }
 
 .disciplines-grid {
@@ -1143,6 +1273,302 @@ body {
 }
 
 /* ==========================================================================
+   Section: Selected Websites & Digital Experiences (Bento Grid)
+   ========================================================================== */
+.section-websites {
+  margin: 100px 0;
+}
+
+.websites-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 28px;
+}
+
+.web-project-card {
+  grid-column: span 2;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.02),
+    0 14px 34px -6px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  will-change: transform;
+}
+
+.web-project-card.web-featured {
+  grid-column: span 3;
+}
+
+.web-project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  pointer-events: none;
+  transition: left 0.75s ease;
+  z-index: 3;
+}
+
+.web-project-card:hover::before {
+  left: 100%;
+}
+
+.web-project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow:
+    0 12px 24px -4px rgba(0, 0, 0, 0.06),
+    0 28px 56px -12px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.web-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  margin-bottom: 18px;
+}
+
+.web-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.web-card-top .card-status-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+}
+
+.web-index {
+  color: #111418;
+  background: #f3f4f6;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Browser Window Mockup */
+.browser-mockup {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #0d1016;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.16);
+  position: relative;
+}
+
+.browser-bar {
+  height: 28px;
+  background: #171b22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.browser-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.browser-dots span:nth-child(1) { background: #ff5f56; }
+.browser-dots span:nth-child(2) { background: #ffbd2e; }
+.browser-dots span:nth-child(3) { background: #27c93f; }
+
+.browser-url {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-canvas {
+  position: relative;
+  height: 175px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.web-featured .browser-canvas {
+  height: 205px;
+}
+
+.mockup-artist .browser-canvas {
+  background: radial-gradient(circle at 80% 20%, #2a2118 0%, #0e0f13 75%);
+}
+.mockup-og .browser-canvas {
+  background: radial-gradient(circle at 80% 20%, #0b2920 0%, #0a0d12 75%);
+}
+.mockup-pkc .browser-canvas {
+  background: radial-gradient(circle at 80% 20%, #10233d 0%, #0a0f18 75%);
+}
+.mockup-aurelia .browser-canvas {
+  background: radial-gradient(circle at 80% 20%, #2c241d 0%, #11100f 75%);
+}
+.mockup-hiphop .browser-canvas {
+  background: radial-gradient(circle at 80% 20%, #33101c 0%, #0c0b10 75%);
+}
+
+.mockup-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  right: -40px;
+  bottom: -60px;
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.web-project-card:hover .mockup-glow {
+  transform: scale(1.25);
+  opacity: 0.8;
+}
+
+.glow-gold { background: #f59e0b; }
+.glow-emerald { background: #10b981; }
+.glow-blue { background: #3b82f6; }
+.glow-champagne { background: #eab308; }
+.glow-crimson { background: #f43f5e; }
+
+.mockup-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.58);
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.mockup-headline {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 14px;
+  line-height: 1.15;
+  position: relative;
+  z-index: 2;
+}
+
+.web-featured .mockup-headline {
+  font-size: 1.75rem;
+}
+
+.mockup-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.mockup-pills span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.visit-float-pill {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: #ffffff;
+  color: #0d1016;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0.92;
+  transform: translateY(4px);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background 0.2s ease;
+  z-index: 4;
+}
+
+.web-project-card:hover .visit-float-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.web-card-info {
+  margin-top: auto;
+}
+
+.web-title {
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #11141a;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.web-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
    Section: The Studio / The Standard
    ========================================================================== */
 .section-standard {
@@ -1520,8 +1946,101 @@ body {
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 992px) {
+  /* ==========================================================================
+   YouTube Video Ticker Marquee Strip (Right to Left Loop)
+   ========================================================================== */
+.yt-video-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  margin: 0 0 50px;
+  padding: 12px 0;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.yt-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: max-content;
+  animation: ytScrollLeft 22s linear infinite;
+  will-change: transform;
+}
+
+.yt-video-marquee-wrapper:hover .yt-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ytScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.yt-mini-card {
+  position: relative;
+  width: 160px;
+  height: 98px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  background: #000;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.yt-mini-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.yt-badge-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.yt-badge-overlay svg {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yt-mini-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 24px -2px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 0, 0, 0.5);
+  z-index: 5;
+}
+
+.yt-mini-card:hover .yt-badge-overlay {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 900px) {
   .disciplines-grid {
     grid-template-columns: 1fr;
+  }
+  .websites-grid {
+    grid-template-columns: 1fr;
+  }
+  .web-project-card,
+  .web-project-card.web-featured {
+    grid-column: span 1;
   }
   .pillars-grid {
     grid-template-columns: 1fr;
@@ -1532,21 +2051,166 @@ body {
 }
 
 @media (max-width: 768px) {
+  .navbar-wrapper {
+    top: 14px;
+    padding: 0 12px;
+  }
   .nav-pill {
-    padding: 10px 18px;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .brand-logo-img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .brand-logo-text {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .nav-links {
+    gap: 0;
+    flex-shrink: 0;
   }
   .nav-links a:not(.btn-talk) {
     display: none;
   }
+  .nav-link.btn-talk {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    height: 32px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .page-container {
+    padding: 96px 16px 60px;
+  }
+  .hero-section {
+    padding: 20px 0 32px;
+  }
   .hero-canvas-container {
-    height: 180px;
+    height: 130px;
+  }
+  .canvas-hint {
+    font-size: 0.72rem;
+    gap: 6px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .optical-glass-btn {
+    width: 100%;
+  }
+  .btn-face {
+    justify-content: center;
+    padding: 14px 20px;
+  }
+  .section-eyes-tracker {
+    padding: 45px 0 60px;
   }
   .section-title {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
+  }
+  .section-subtext {
+    font-size: 0.98rem;
+  }
+  .thumbnail-interactive-hero {
+    min-height: 290px;
+    border-radius: 24px;
+    margin: 20px 0 40px;
+  }
+  .yt-icon-svg {
+    width: 76px;
+  }
+  .yt-section-title {
+    font-size: 2rem;
+  }
+  .yt-section-sub {
+    font-size: 0.9rem;
+  }
+  .trail-thumb-card {
+    width: 128px;
+    height: 82px;
+    border-radius: 10px;
+  }
+  .yt-video-marquee-wrapper {
+    margin: 48px 0 60px;
+  }
+  .yt-marquee-track {
+    gap: 16px;
+  }
+  .yt-mini-card {
+    width: 165px;
+    height: 104px;
+    border-radius: 12px;
+  }
+  .section-showcase-full {
+    margin: 40px 0 64px;
+  }
+  .ba-slider-stage {
+    border-radius: 20px;
+  }
+  .ba-pill-tag {
+    bottom: 12px;
+    padding: 4px 12px;
+    font-size: 11px;
+  }
+  .section-websites {
+    margin: 64px 0;
+  }
+  .websites-grid {
+    gap: 20px;
+  }
+  .web-project-card {
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .browser-canvas,
+  .web-featured .browser-canvas {
+    height: 165px;
+    padding: 16px;
+  }
+  .mockup-headline,
+  .web-featured .mockup-headline {
+    font-size: 1.25rem;
+  }
+  .visit-float-pill {
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .section-standard {
+    margin: 64px 0;
+    padding: 36px 20px;
+    border-radius: 20px;
+  }
+  .standard-title {
+    font-size: 1.65rem;
+  }
+  .cta-box {
+    padding: 36px 20px;
+    border-radius: 20px;
   }
   .footer-top {
     flex-direction: column;
     gap: 24px;
+    text-align: center;
+  }
+  .footer-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
   }
   .footer-bottom {
     flex-direction: column;

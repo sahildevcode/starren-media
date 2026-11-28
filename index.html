@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zonvia Agency — Creative Studio</title>
   <meta name="description" content="We create premium video edits and thumbnails designed to make creators stand out.">
+  <link rel="icon" type="image/jpeg" href="assets/za-logo-concept.jpg?v=2.0">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=19.0">
 </head>
 <body>
   <!-- Dynamic Ambient Noise & Gradient Layer -->
@@ -26,6 +27,7 @@
     <nav class="nav-pill" id="navbar">
       <div class="nav-brand">
         <a href="#home" class="brand-link">
+          <img src="assets/za-logo-concept.jpg?v=2.0" alt="Zonvia Agency Monogram Logo" class="brand-logo-img">
           <span class="brand-logo-text">ZONVIA AGENCY</span>
         </a>
       </div>
@@ -38,11 +40,11 @@
             </span>
           </span>
         </a>
-        <a href="#video-editing" class="nav-link">
+        <a href="#websites" class="nav-link">
           <span class="nav-roll-box">
             <span class="nav-roll-track">
-              <span class="roll-item">Video Editing</span>
-              <span class="roll-item" aria-hidden="true">Video Editing</span>
+              <span class="roll-item">Websites</span>
+              <span class="roll-item" aria-hidden="true">Websites</span>
             </span>
           </span>
         </a>
@@ -156,93 +158,213 @@
         </div>
       </div>
 
-      <div class="disciplines-grid">
-        <!-- Card 1: Video Editing -->
-        <article class="discipline-card video-card" id="video-editing">
-          <div class="card-glass-header">
-            <div class="folder-tab">
-              <span class="folder-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-              </span>
-              <span class="folder-name">COLLECTION 01</span>
+      <!-- Infinite Looping YouTube Video Ticker Strip (Right to Left) -->
+      <div class="yt-video-marquee-wrapper" id="yt-video-showcase">
+        <div class="yt-marquee-track">
+          <!-- Set 1 -->
+          <a href="https://youtu.be/dLcnI26QY2c" target="_blank" rel="noopener noreferrer" class="yt-mini-card" title="CRAZIEST RIDE EVER!">
+            <img src="assets/real_thumbnails/real_thumb_2.jpg" alt="CRAZIEST RIDE EVER!" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
             </div>
-            <span class="card-status-pill status-green">
-              <span class="pulse-dot green-dot"></span>
-              Active Roster
-            </span>
-          </div>
+          </a>
 
-          <div class="card-body">
-            <span class="discipline-category">VIDEO EDITING</span>
-            <h3 class="discipline-heading">Long-form stories. Short-form impact.</h3>
-            <p class="discipline-desc">
-              Pacing tuned for peak retention. From high-energy shorts and reels to documentary narratives that command attention.
-            </p>
-
-            <div class="discipline-tags">
-              <span class="tag">Talking Head</span>
-              <span class="tag">Documentary</span>
-              <span class="tag">YouTube Shorts</span>
-              <span class="tag">Reels / TikTok</span>
-              <span class="tag">SaaS & Product</span>
-              <span class="tag">Vlog Stories</span>
+          <a href="https://youtu.be/ZDAaWcgv6Ak" target="_blank" rel="noopener noreferrer" class="yt-mini-card" title="A DAY WITHOUT THE GIRLS">
+            <img src="assets/real_thumbnails/real_thumb_5.jpg" alt="A DAY WITHOUT THE GIRLS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
             </div>
+          </a>
 
-            <div class="card-footer">
-              <button class="open-collection-btn" onclick="openModal('Video Editing')">
-                <span>OPEN COLLECTION</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="m9 18 6-6-6-6"/>
-                </svg>
-              </button>
+          <a href="https://youtu.be/hyI8lnz8XKA" target="_blank" rel="noopener noreferrer" class="yt-mini-card" title="TRYING THE BEST TACOS IN TIJUANA">
+            <img src="assets/real_thumbnails/real_thumb_4.jpg" alt="TRYING THE BEST TACOS IN TIJUANA" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
             </div>
-          </div>
-        </article>
+          </a>
 
-        <!-- Card 2: Thumbnail Design Folder -->
-        <article class="discipline-card thumb-card">
-          <div class="card-glass-header">
-            <div class="folder-tab">
-              <span class="folder-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-              </span>
-              <span class="folder-name">COLLECTION 02</span>
+          <a href="https://youtu.be/C7Z_9I9Kuuw" target="_blank" rel="noopener noreferrer" class="yt-mini-card" title="WE BECAME HIBACHI CHEFS">
+            <img src="assets/real_thumbnails/real_thumb_3.jpg" alt="WE BECAME HIBACHI CHEFS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
             </div>
-            <span class="card-status-pill status-amber">
-              <span class="pulse-dot amber-dot"></span>
-              High CTR Focus
-            </span>
-          </div>
+          </a>
 
-          <div class="card-body">
-            <span class="discipline-category">THUMBNAIL DESIGN</span>
-            <h3 class="discipline-heading">The first frame of a great story.</h3>
-            <p class="discipline-desc">
-              Visual hierarchy engineered to stop the scroll. Colors, facial clarity, and curiosity loops that drive clicks.
-            </p>
-
-            <div class="discipline-tags">
-              <span class="tag">High-CTR Concept</span>
-              <span class="tag">Creator Brand</span>
-              <span class="tag">Gaming & Reactions</span>
-              <span class="tag">Story Climax</span>
-              <span class="tag">A/B Testing</span>
+          <a href="https://youtu.be/13wsIvqMVJI" target="_blank" rel="noopener noreferrer" class="yt-mini-card" title="DOM AND NAT GO TO THE FAIR">
+            <img src="assets/real_thumbnails/real_thumb_1.jpg" alt="DOM AND NAT GO TO THE FAIR" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
             </div>
+          </a>
 
-            <div class="card-footer">
-              <button class="open-collection-btn" onclick="openModal('Thumbnail Design')">
-                <span>OPEN COLLECTION</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="m9 18 6-6-6-6"/>
-                </svg>
-              </button>
+          <!-- Set 2 (Duplicate for Seamless Infinite Marquee Loop) -->
+          <a href="https://youtu.be/dLcnI26QY2c" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_2.jpg" alt="CRAZIEST RIDE EVER!" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
             </div>
-          </div>
-        </article>
+          </a>
+
+          <a href="https://youtu.be/ZDAaWcgv6Ak" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_5.jpg" alt="A DAY WITHOUT THE GIRLS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/hyI8lnz8XKA" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_4.jpg" alt="TRYING THE BEST TACOS IN TIJUANA" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/C7Z_9I9Kuuw" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_3.jpg" alt="WE BECAME HIBACHI CHEFS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/13wsIvqMVJI" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_1.jpg" alt="DOM AND NAT GO TO THE FAIR" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Set 3 (Ensures screen is always 100% full with 0 gap) -->
+          <a href="https://youtu.be/dLcnI26QY2c" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_2.jpg" alt="CRAZIEST RIDE EVER!" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/ZDAaWcgv6Ak" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_5.jpg" alt="A DAY WITHOUT THE GIRLS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/hyI8lnz8XKA" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_4.jpg" alt="TRYING THE BEST TACOS IN TIJUANA" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/C7Z_9I9Kuuw" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_3.jpg" alt="WE BECAME HIBACHI CHEFS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/13wsIvqMVJI" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_1.jpg" alt="DOM AND NAT GO TO THE FAIR" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Set 4 -->
+          <a href="https://youtu.be/dLcnI26QY2c" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_2.jpg" alt="CRAZIEST RIDE EVER!" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/ZDAaWcgv6Ak" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_5.jpg" alt="A DAY WITHOUT THE GIRLS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/hyI8lnz8XKA" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_4.jpg" alt="TRYING THE BEST TACOS IN TIJUANA" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/C7Z_9I9Kuuw" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_3.jpg" alt="WE BECAME HIBACHI CHEFS" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://youtu.be/13wsIvqMVJI" target="_blank" rel="noopener noreferrer" class="yt-mini-card" aria-hidden="true" tabindex="-1">
+            <img src="assets/real_thumbnails/real_thumb_1.jpg" alt="DOM AND NAT GO TO THE FAIR" loading="lazy">
+            <div class="yt-badge-overlay">
+              <svg width="24" height="17" viewBox="0 0 24 17" fill="none">
+                <rect width="24" height="17" rx="4" fill="#FF0000"/>
+                <path d="M9.5 12.5L16 8.5L9.5 4.5V12.5Z" fill="white"/>
+              </svg>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -273,6 +395,216 @@
             <div class="handle-line"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Selected Websites & Digital Experiences Showcase -->
+    <section class="section-websites" id="websites">
+      <div class="section-header">
+        <div class="badge-flip-wrapper">
+          <span class="badge-label flip-badge">WEB EXPERIENCES</span>
+        </div>
+        <h2 class="section-title">Websites built to stand out.</h2>
+        <p class="section-subtext">Live client platforms and interactive concepts crafted with speed, clarity, and modern motion.</p>
+      </div>
+
+      <div class="websites-grid">
+        <!-- 1. Artist Kuldeep Singh -->
+        <a href="https://www.artistkuldeepsingh.com/" target="_blank" rel="noopener noreferrer" class="web-project-card web-featured">
+          <div class="web-card-top">
+            <div class="web-meta">
+              <span class="web-index">01</span>
+              <span class="web-type">CLIENT • ARTIST PORTFOLIO</span>
+            </div>
+            <span class="card-status-pill status-green">
+              <span class="pulse-dot green-dot"></span>
+              Live Site
+            </span>
+          </div>
+
+          <div class="browser-mockup mockup-artist">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">artistkuldeepsingh.com</div>
+            </div>
+            <div class="browser-canvas">
+              <div class="mockup-glow glow-gold"></div>
+              <span class="mockup-kicker">FINE ART &amp; EXHIBITIONS</span>
+              <div class="mockup-headline">Artist Kuldeep Singh</div>
+              <div class="mockup-pills">
+                <span>Gallery</span>
+                <span>Commissions</span>
+                <span>Biography</span>
+              </div>
+              <div class="visit-float-pill">
+                <span>Visit Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="web-card-info">
+            <h3 class="web-title">Artist Kuldeep Singh</h3>
+            <p class="web-desc">Editorial portfolio &amp; artwork showcase built for visual storytelling, collector inquiries, and seamless gallery browsing.</p>
+          </div>
+        </a>
+
+        <!-- 2. OG Supplement -->
+        <a href="https://og-supplement.vercel.app/" target="_blank" rel="noopener noreferrer" class="web-project-card web-featured">
+          <div class="web-card-top">
+            <div class="web-meta">
+              <span class="web-index">02</span>
+              <span class="web-type">CLIENT • D2C E-COMMERCE</span>
+            </div>
+            <span class="card-status-pill status-green">
+              <span class="pulse-dot green-dot"></span>
+              Live on Vercel
+            </span>
+          </div>
+
+          <div class="browser-mockup mockup-og">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">og-supplement.vercel.app</div>
+            </div>
+            <div class="browser-canvas">
+              <div class="mockup-glow glow-emerald"></div>
+              <span class="mockup-kicker">PERFORMANCE NUTRITION</span>
+              <div class="mockup-headline">OG SUPPLEMENT</div>
+              <div class="mockup-pills">
+                <span>Storefront</span>
+                <span>Pre-Workout</span>
+                <span>Fast Checkout</span>
+              </div>
+              <div class="visit-float-pill">
+                <span>Visit Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="web-card-info">
+            <h3 class="web-title">OG Supplement</h3>
+            <p class="web-desc">High-contrast fitness &amp; supplement storefront engineered for bold product presentation and conversion-driven user flow.</p>
+          </div>
+        </a>
+
+        <!-- 3. PKC University / Education -->
+        <a href="https://www.pkceducation.in/" target="_blank" rel="noopener noreferrer" class="web-project-card">
+          <div class="web-card-top">
+            <div class="web-meta">
+              <span class="web-index">03</span>
+              <span class="web-type">CLIENT • UNIVERSITY</span>
+            </div>
+            <span class="card-status-pill status-green">
+              <span class="pulse-dot green-dot"></span>
+              Live Site
+            </span>
+          </div>
+
+          <div class="browser-mockup mockup-pkc">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">pkceducation.in</div>
+            </div>
+            <div class="browser-canvas">
+              <div class="mockup-glow glow-blue"></div>
+              <span class="mockup-kicker">HIGHER EDUCATION</span>
+              <div class="mockup-headline">PKC University</div>
+              <div class="mockup-pills">
+                <span>Admissions</span>
+                <span>Programs</span>
+              </div>
+              <div class="visit-float-pill">
+                <span>Open Portal</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="web-card-info">
+            <h3 class="web-title">PKC University</h3>
+            <p class="web-desc">Clean academic web platform structured for effortless course discovery, student admissions, and institutional trust.</p>
+          </div>
+        </a>
+
+        <!-- 4. Aurelia Residences (Demo) -->
+        <a href="https://sahildevcode.github.io/aurelia-residences/" target="_blank" rel="noopener noreferrer" class="web-project-card">
+          <div class="web-card-top">
+            <div class="web-meta">
+              <span class="web-index">04</span>
+              <span class="web-type">DEMO • REAL ESTATE</span>
+            </div>
+            <span class="card-status-pill status-amber">
+              <span class="pulse-dot amber-dot"></span>
+              Demo Showcase
+            </span>
+          </div>
+
+          <div class="browser-mockup mockup-aurelia">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">aurelia-residences</div>
+            </div>
+            <div class="browser-canvas">
+              <div class="mockup-glow glow-champagne"></div>
+              <span class="mockup-kicker">ARCHITECTURAL LIVING</span>
+              <div class="mockup-headline">Aurelia Residences</div>
+              <div class="mockup-pills">
+                <span>Luxury</span>
+                <span>Floorplans</span>
+              </div>
+              <div class="visit-float-pill">
+                <span>View Demo</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="web-card-info">
+            <h3 class="web-title">Aurelia Residences</h3>
+            <p class="web-desc">Bespoke luxury real estate concept featuring architectural typography, warm minimalism, and immersive property storytelling.</p>
+          </div>
+        </a>
+
+        <!-- 5. Hip-Hop Culture Website (Demo) -->
+        <a href="https://juniourkhan9-dev.github.io/hip-hop-culture-website/" target="_blank" rel="noopener noreferrer" class="web-project-card">
+          <div class="web-card-top">
+            <div class="web-meta">
+              <span class="web-index">05</span>
+              <span class="web-type">DEMO • CULTURE &amp; MUSIC</span>
+            </div>
+            <span class="card-status-pill status-amber">
+              <span class="pulse-dot amber-dot"></span>
+              Demo Showcase
+            </span>
+          </div>
+
+          <div class="browser-mockup mockup-hiphop">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">hip-hop-culture</div>
+            </div>
+            <div class="browser-canvas">
+              <div class="mockup-glow glow-crimson"></div>
+              <span class="mockup-kicker">SOUND &amp; STREET CULTURE</span>
+              <div class="mockup-headline">HIP-HOP CULTURE</div>
+              <div class="mockup-pills">
+                <span>Editorial</span>
+                <span>Interactive</span>
+              </div>
+              <div class="visit-float-pill">
+                <span>View Demo</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="web-card-info">
+            <h3 class="web-title">Hip-Hop Culture</h3>
+            <p class="web-desc">High-energy interactive cultural experience celebrating hip-hop history, rhythm, and bold street-editorial aesthetics.</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -362,12 +694,15 @@
     <div class="footer-container">
       <div class="footer-top">
         <div class="footer-brand-col">
-          <span class="footer-brand">ZONVIA AGENCY</span>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <img src="assets/za-logo-concept.jpg?v=2.0" alt="Zonvia Agency Logo" class="footer-logo-img">
+            <span class="footer-brand">ZONVIA AGENCY</span>
+          </div>
           <p class="footer-tagline">Where Content Gets The Attention It Deserves.</p>
         </div>
         <div class="footer-nav">
           <a href="#work">Work</a>
-          <a href="#video-editing">Video Editing</a>
+          <a href="#websites">Websites</a>
           <a href="#thumbnails">Thumbnails</a>
           <a href="#contact">Contact</a>
         </div>
@@ -399,6 +734,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="app.js?v=6.0"></script>
+  <script src="app.js?v=8.0"></script>
 </body>
 </html>
