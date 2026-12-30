@@ -22,38 +22,45 @@ function initParticleCanvas() {
 
   let particles = [];
   let animId = null;
+  let logicalW = 0;
+  let logicalH = 0;
   const mouse = { x: -2000, y: -2000, isHovering: false, isDown: false, startX: 0, startY: 0 };
 
   const config = {
     text: "Zonvia Agency",
     fontFamily: '"Inter", "Space Grotesk", sans-serif',
-    fontWeight: "550",      // clean, elegant semi-medium weight (not overly heavy/bold)
-    particleSize: 2.0,      // refined particle dot size
-    densityStep: 2.1,       // balanced spacing
+    fontWeight: "550",      // clean, elegant semi-medium weight
+    particleSize: 2.35,     // crisp particle dot size
+    densityStep: 2.55,      // optimized spacing for silky 60fps
     mouseRadius: 100,       // interaction radius
-    returnSpeed: 0.06,      // spring return force
-    friction: 0.91,         // velocity damping
-    scatterForce: 2.4,      // repulsion strength
+    returnSpeed: 0.07,      // spring return force
+    friction: 0.90,         // velocity damping
+    scatterForce: 2.5,      // repulsion strength
     color: '#121417'        // premium soft dark tone
   };
 
+  const mouseRadiusSq = config.mouseRadius * config.mouseRadius;
   let isIntroAnimating = true;
   let introStartTime = 0;
-  const INTRO_DURATION = 1800; // 1.8 seconds initial screen-wide convergence animation
+  let lastFrameTime = 0;
+  const INTRO_DURATION = 1350; // Fast, smooth 1.35s convergence animation
 
   function resizeAndInitParticles(isInitialLoad = false) {
     const rect = container.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
+    logicalW = rect.width;
+    logicalH = rect.height;
 
-    ctx.scale(dpr, dpr);
+    canvas.width = Math.max(1, Math.floor(logicalW * dpr));
+    canvas.height = Math.max(1, Math.floor(logicalH * dpr));
+    canvas.style.width = `${logicalW}px`;
+    canvas.style.height = `${logicalH}px`;
 
-    const w = rect.width;
-    const h = rect.height;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const w = logicalW;
+    const h = logicalH;
 
     // Responsive font size that always fits inside any mobile or desktop screen
     let fontSize = Math.min(Math.max(w * 0.118, 28), 108);
@@ -70,7 +77,6 @@ function initParticleCanvas() {
       ctx.font = `${config.fontWeight} ${fontSize}px ${config.fontFamily}`;
     }
 
-    // Measure text
     const textY = h / 2;
     const textX = w / 2;
 
@@ -82,32 +88,27 @@ function initParticleCanvas() {
     const data = imgData.data;
     particles = [];
 
-    // Dense step so dots sit close together and the words are completely legible
-    const step = Math.max(2, Math.round(config.densityStep * dpr * 0.75));
+    // Optimized step so letters stay crisp while keeping particle count fast for 60fps
+    const step = Math.max(2, Math.round(config.densityStep * dpr));
     const invDpr = 1 / dpr;
 
-    // Window dimensions for the screen-wide scatter effect
     const winW = window.innerWidth;
     const winH = window.innerHeight;
-    const canvasRect = canvas.getBoundingClientRect();
 
     for (let y = 0; y < canvas.height; y += step) {
+      const rowOffset = y * canvas.width;
       for (let x = 0; x < canvas.width; x += step) {
-        const alpha = data[(y * canvas.width + x) * 4 + 3];
+        const alpha = data[(rowOffset + x) * 4 + 3];
         if (alpha > 120) {
           const targetX = x * invDpr;
           const targetY = y * invDpr;
 
-          // On initial page load: start widely dispersed all across the window/screen
           let startX = targetX;
           let startY = targetY;
 
           if (isInitialLoad) {
-            // Disperse across whole screen width & height relative to canvas coordinates
-            const screenX = (Math.random() - 0.5) * winW * 1.6 + (w / 2);
-            const screenY = (Math.random() - 0.5) * winH * 1.4 + (h / 2);
-            startX = screenX;
-            startY = screenY;
+            startX = (Math.random() - 0.5) * winW * 1.35 + (w * 0.5);
+            startY = (Math.random() - 0.5) * winH * 1.15 + (h * 0.5);
           }
 
           particles.push({
@@ -115,8 +116,8 @@ function initParticleCanvas() {
             y: startY,
             baseX: targetX,
             baseY: targetY,
-            vx: isInitialLoad ? (Math.random() - 0.5) * 8 : 0,
-            vy: isInitialLoad ? (Math.random() - 0.5) * 8 : 0,
+            vx: isInitialLoad ? (Math.random() - 0.5) * 4 : 0,
+            vy: isInitialLoad ? (Math.random() - 0.5) * 4 : 0,
             size: config.particleSize
           });
         }
@@ -126,6 +127,7 @@ function initParticleCanvas() {
     if (isInitialLoad) {
       isIntroAnimating = true;
       introStartTime = performance.now();
+      lastFrameTime = introStartTime;
     }
 
     ctx.clearRect(0, 0, w, h);
@@ -138,6 +140,7 @@ function initParticleCanvas() {
   function wakeUpAnimation() {
     if (!isRunning && isInViewport) {
       isRunning = true;
+      lastFrameTime = performance.now();
       animId = requestAnimationFrame(animate);
     }
   }
@@ -148,67 +151,77 @@ function initParticleCanvas() {
       return;
     }
 
-    const w = canvas.width / (window.devicePixelRatio || 1);
-    const h = canvas.height / (window.devicePixelRatio || 1);
+    const rawDt = currentTime - lastFrameTime;
+    lastFrameTime = currentTime;
+    // Normalize dt to 60fps (16.67ms) and clamp to prevent jumps on initial load
+    const dt = Math.min(Math.max(rawDt / 16.667, 0.5), 1.8);
+
+    const w = logicalW;
+    const h = logicalH;
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = config.color;
 
     let totalMovement = 0;
 
-    // Handle intro convergence phase
     let currentReturnSpeed = config.returnSpeed;
     let currentFriction = config.friction;
 
     if (isIntroAnimating) {
       const elapsed = currentTime - introStartTime;
       const progress = Math.min(1, elapsed / INTRO_DURATION);
-      
-      // Accelerate convergence as time progresses
-      currentReturnSpeed = 0.04 + progress * 0.05;
-      currentFriction = 0.88 + progress * 0.04;
+
+      currentReturnSpeed = 0.055 + progress * 0.065;
+      currentFriction = 0.86 + progress * 0.04;
 
       if (progress >= 1) {
         isIntroAnimating = false;
       }
     }
 
+    const hovering = mouse.isHovering;
+    const mx = mouse.x;
+    const my = mouse.y;
+    const mRadius = config.mouseRadius;
+    const sForce = config.scatterForce;
+    const frictionFactor = Math.pow(currentFriction, dt);
+
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
-      // Mouse repulsion (preserved exactly as before)
-      if (mouse.isHovering) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+      // Fast squared-distance mouse repulsion (zero trig calls)
+      if (hovering) {
+        const dx = mx - p.x;
+        const dy = my - p.y;
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < config.mouseRadius) {
-          const force = (config.mouseRadius - dist) / config.mouseRadius;
-          const angle = Math.atan2(dy, dx);
-          p.vx -= Math.cos(angle) * force * config.scatterForce;
-          p.vy -= Math.sin(angle) * force * config.scatterForce;
+        if (distSq < mouseRadiusSq && distSq > 0.001) {
+          const dist = Math.sqrt(distSq);
+          const force = ((mRadius - dist) / mRadius) * sForce * dt;
+          p.vx -= (dx / dist) * force;
+          p.vy -= (dy / dist) * force;
         }
       }
 
-      // Spring back to base position (converging to form text)
-      p.vx += (p.baseX - p.x) * currentReturnSpeed;
-      p.vy += (p.baseY - p.y) * currentReturnSpeed;
+      // Spring back to base position
+      p.vx += (p.baseX - p.x) * currentReturnSpeed * dt;
+      p.vy += (p.baseY - p.y) * currentReturnSpeed * dt;
 
       // Friction damping
-      p.vx *= currentFriction;
-      p.vy *= currentFriction;
+      p.vx *= frictionFactor;
+      p.vy *= frictionFactor;
 
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
 
       totalMovement += Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.baseX - p.x) + Math.abs(p.baseY - p.y);
 
-      // Draw particle
-      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      const half = p.size * 0.5;
+      ctx.fillRect(p.x - half, p.y - half, p.size, p.size);
     }
 
     // Auto-Sleep: If intro is done, mouse is not hovering, and particles settled, sleep RAF loop
-    if (!isIntroAnimating && !mouse.isHovering && totalMovement < 0.25) {
+    if (!isIntroAnimating && !hovering && totalMovement < 0.25) {
       isRunning = false;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = config.color;
@@ -218,7 +231,8 @@ function initParticleCanvas() {
         p.y = p.baseY;
         p.vx = 0;
         p.vy = 0;
-        ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        const half = p.size * 0.5;
+        ctx.fillRect(p.x - half, p.y - half, p.size, p.size);
       }
       return;
     }
